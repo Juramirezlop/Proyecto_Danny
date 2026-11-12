@@ -1,0 +1,34 @@
+[
+  {
+    "id": "c9294",
+    "nombre": "Calle 92 y 94 (ciclorruta)",
+    "localidad": "Chapinero",
+    "activo": true,
+    "hoja": {"id": "1Dq4a6y8peZZQ9xokBqC44DdjMX6XKX_XGFn3hszusDY", "gid": "995559647", "muestra": "c9294.csv"},
+    "contrato": {"radicado": null, "contratista": null, "entidad": "IDU", "objeto": "Ciclorruta Calle 92 y Calle 94", "valor": null, "plazo": null}
+  },
+  {
+    "id": "av68g2",
+    "nombre": "Troncal Av. 68 Grupo 2",
+    "localidad": "Kennedy",
+    "activo": true,
+    "hoja": {"id": "1EIqjinyqjrtVg1zQfNS4cEOGVkKsMKS2HBY1wCdqFf8", "gid": "1792698632", "muestra": "av68g2.csv"},
+    "contrato": {"radicado": null, "contratista": null, "entidad": "IDU", "objeto": "Troncal Av. 68, Calle 18 Sur a Av. de las Américas", "valor": null, "plazo": null}
+  },
+  {
+    "id": "av68g8",
+    "nombre": "Troncal Av. 68 Grupo 8",
+    "localidad": "Suba",
+    "activo": true,
+    "hoja": {"id": "1bdPy4n0FTz9-5xafkVNG92fxpC6oCWYfxFjQSO8pRDw", "gid": "178919456", "muestra": "av68g8.csv"},
+    "contrato": {"radicado": null, "contratista": null, "entidad": "IDU", "objeto": "Troncal Av. 68, Kr 48 a Kr 64 (Av. Suba / Calle 100)", "valor": null, "plazo": null}
+  },
+  {
+    "id": "zind",
+    "nombre": "Zonas industriales Montevideo y Puente Aranda",
+    "localidad": "Puente Aranda",
+    "activo": false,
+    "hoja": null,
+    "contrato": {"radicado": null, "contratista": null, "entidad": "IDU", "objeto": "Vías y espacio público, zonas industriales de Montevideo y Puente Aranda (Grupo 2)", "valor": null, "plazo": null}
+  }
+]
