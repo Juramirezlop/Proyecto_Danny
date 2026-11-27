@@ -25,15 +25,27 @@ def split_multi(respuesta: str) -> list[str]:
 
 # Preguntas cuya respuesta es "qué problema ve": no puntúan gravedad, se cuentan como frecuencia.
 _OBSTACULO_Q = re.compile(
-    r"(que tipo de obstaculo|que condicion|cual es el problema|que problema|"
-    r"principal (afectacion|impacto|molestia)|de que manera|como ha (afectado|impactado))"
+    r"(que tipo de obstaculo|que condicion|cual es el problema|que problema|que riesgos|que afectacion|"
+    r"cuales son los principales obstaculos|principal (afectacion|impacto|molestia)|de que manera|"
+    r"como ha (afectado|impactado))"
 )
+# Preguntas de uso (no miden calidad): no puntúan.
+_USO_Q = re.compile(r"^utiliza\b")
 # Preguntas del tipo "¿Ha sufrido...?": un "Sí" es malo. En las demás ("¿es suficiente...?") un "Sí" es bueno.
-_DANO_Q = re.compile(r"^(se )?(ha|han|he)\b")
+_DANO_Q = re.compile(r"^(se )?(ha|han|he)\b|\b(obligan|perjudic|afecta\b|ha sufrido|han sufrido)")
 
 _ORDINALES = [
     (re.compile(r"^(excelente|muy buena|buena|bueno|adecuada|adecuado|optima|suficiente|efectiva)\b"), 1.0),
     (re.compile(r"^aceptable\b"), 1.5),
+    (re.compile(r"^(muy peligros|altamente peligros|peligros)"), 3.0),
+    (re.compile(r"^afectacion (alta|severa|critica|grave)"), 3.0),
+    (re.compile(r"^afectacion (media|moderada)"), 2.0),
+    (re.compile(r"^afectacion (baja|leve|minima)"), 1.0),
+    (re.compile(r"^diariamente\b"), 3.0),
+    (re.compile(r"^(varias veces|semanalmente|con frecuencia)"), 2.3),
+    (re.compile(r"^(ocasionalmente|rara vez|esporadicamente)"), 1.5),
+    (re.compile(r"^nunca\b"), 1.0),
+    (re.compile(r"^se socializo, pero"), 2.0),
     (re.compile(r"^(regular|parcialmente|moderad[ao])\b"), 2.0),
     (re.compile(r"^(mala|malo|critica|critico|insuficiente|deficiente|pesima|nula|inexistente)\b"), 3.0),
     (re.compile(r"^no (ha|he|hay) (presentado|sufrido|tenido|experimentado|detectado|reportado|incidentes|afectaciones|danos|ningun)"), 1.0),
@@ -70,7 +82,7 @@ def puntaje(pregunta: str, respuesta: str):
     q = norm(pregunta).lstrip("¿ ").strip()
     if not a:
         return None
-    if len(split_multi(respuesta)) > 1:
+    if len(split_multi(respuesta)) > 1 or _USO_Q.search(q):
         return None
     if "minuto" in a:
         return _puntaje_tiempo(a)

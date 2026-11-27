@@ -49,11 +49,24 @@ async def proteger(request: Request, call_next):
 def _ids_por_frente() -> dict:
     d = defaultdict(dict)
     for t in TRAMOS:
-        d[t["frente"]][(t["calle"], t["numero"])] = t["id"]
+        if t["calle"] is not None or t["numero"] is not None:
+            d[t["frente"]][(t["calle"], t["numero"])] = t["id"]
     return d
 
 
 IDS = _ids_por_frente()
+
+
+FOTOS = BASE / "static" / "fotos"
+_EXT = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif"}
+
+
+def _fotos(clave: str) -> list[str]:
+    """Fotos de un tramo o segmento: todo lo que haya en static/fotos/<id>/ (orden alfabético)."""
+    d = FOTOS / clave
+    if not d.is_dir():
+        return []
+    return [f"/fotos/{clave}/{p.name}" for p in sorted(d.iterdir()) if p.suffix.lower() in _EXT]
 
 
 @app.get("/api/health")
@@ -81,7 +94,8 @@ def data(meses: str = "", fresh: bool = False):
         if res["sin_tramo"]:
             log.warning("%s: %s respuesta(s) no se pudieron ubicar en un tramo", frente["nombre"], res["sin_tramo"])
         for f in res["filas"]:
-            filas_por_tramo[f["tramo"]].append(f)
+            for tid in f["tramos"]:  # una respuesta puede aplicar a varios tramos
+                filas_por_tramo[tid].append(f)
             filas_por_frente[frente["id"]].append(f)
             if f["mes"]:
                 meses_disp.add(f["mes"])
@@ -99,7 +113,7 @@ def data(meses: str = "", fresh: bool = False):
             "id": t["id"], "frente": t["frente"], "frenteNombre": fr["nombre"],
             "localidad": fr["localidad"], "activo": fr["activo"],
             "nombre": t["nombre"], "corto": t["corto"], "anillo": t["anillo"],
-            "contrato": contrato,
+            "contrato": contrato, "fotos": _fotos(t["id"]),
             "stats": por_rol(filas, lista_meses, MIN_RESPUESTAS) if fr["activo"] else None,
         })
 
@@ -109,6 +123,7 @@ def data(meses: str = "", fresh: bool = False):
         "meses": sorted(meses_disp),
         "roles": [{"id": r, "label": sources.ROLES[r]} for r in sources.ROLES if r in roles_vistos],
         "frentes": [{"id": f["id"], "nombre": f["nombre"], "localidad": f["localidad"], "activo": f["activo"],
+                     "formUrl": f.get("formUrl"), "contrato": f["contrato"], "fotos": _fotos(f["id"]),
                      "fuente": fuentes.get(f["id"]),
                      "stats": por_rol(filas_por_frente[f["id"]], lista_meses, MIN_RESPUESTAS) if f["activo"] else None}
                     for f in FRENTES],

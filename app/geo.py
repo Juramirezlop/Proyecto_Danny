@@ -35,6 +35,11 @@ def _slug(texto: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", texto.lower()).strip("-")
 
 
+def norm_n(t: str) -> str:
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFD", t.lower()) if unicodedata.category(c) != "Mn")
+
+
 def _limpiar(nombre: str) -> str:
     return re.sub(r"\s+", " ", nombre).strip()
 
@@ -68,6 +73,17 @@ def parse_kml(texto: str) -> list[dict]:
             elif frente in ("av68g2", "av68g8") and numero:
                 tid = f"{frente}-t{numero}"
                 corto = f"Av 68 {'G2' if frente == 'av68g2' else 'G8'} · T{numero}"
+            elif frente == "zind":
+                n = norm_n(nombre)
+                sector = "m" if "montevideo" in n else "pa" if "puente aranda" in n else None
+                calle = sector
+                if sector == "m" and not numero and "68a" in n:
+                    numero = 6  # el formulario lo llama "TRAMO 6 CL 20 (KR 68A -KR 68B)"
+                etiqueta = "Montevideo" if sector == "m" else "P. Aranda"
+                if sector and numero:
+                    tid, corto = f"zind-{sector}-t{numero}", f"{etiqueta} · T{numero}"
+                else:
+                    tid, corto = f"zind-{_slug(nombre)}", nombre
             else:
                 tid = f"{frente}-{_slug(nombre)}"
                 corto = nombre.title()[:28]

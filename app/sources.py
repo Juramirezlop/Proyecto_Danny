@@ -123,7 +123,10 @@ def _normalizar(frente_id: str, texto: str, ids_tramo: dict) -> tuple[list[dict]
     i_sol = col("obtuvo solucion efectiva")
     i_c92 = col("tramo de la calle 92")
     i_c94 = col("tramo de la calle 94")
-    meta = {i for i in (i_ts, i_tramo, i_rol, i_pqr, i_sol, i_c92, i_c94) if i is not None}
+    i_sector = col("en cual sector")
+    i_tmont = col("tramo de montevideo")
+    i_tpa = col("tramo de puente aranda")
+    meta = {i for i in (i_ts, i_tramo, i_rol, i_pqr, i_sol, i_c92, i_c94, i_sector, i_tmont, i_tpa) if i is not None}
 
     filas, sin_tramo = [], 0
     for fila in lector:
@@ -132,13 +135,27 @@ def _normalizar(frente_id: str, texto: str, ids_tramo: dict) -> tuple[list[dict]
         fila = fila + [""] * (len(encabezados) - len(fila))
         fecha = _fecha(fila[i_ts]) if fila[i_ts] else None
         calle, numero = None, None
-        if frente_id == "c9294":
+        claves = []  # (calle|sector, numero) de cada tramo al que aplica la respuesta
+        if frente_id == "zind":
+            sector = "m" if "montevideo" in norm(fila[i_sector]) else "pa" if "puente" in norm(fila[i_sector]) else None
+            texto_tramos = fila[i_tmont] if sector == "m" else fila[i_tpa] if sector == "pa" else ""
+            # varios tramos separados por ", TRAMO ..." (selección múltiple)
+            for op in re.split(r",\s+(?=TRAMO\b)", texto_tramos, flags=re.I):
+                n = _numero(op)
+                if n:
+                    claves.append((sector, n))
+                elif "68a" in norm(op):
+                    claves.append((sector, None))
+        elif frente_id == "c9294":
             calle = "94" if "calle 94" in norm(fila[i_tramo]) else "92"
             sub = fila[i_c94] if calle == "94" else fila[i_c92]
             numero = _numero(sub)
         else:
             numero = _numero(fila[i_tramo]) if i_tramo is not None else None
-        tramo_id = ids_tramo.get((calle, numero))
+        if frente_id != "zind":
+            claves = [(calle, numero)]
+        tramos_ids = [ids_tramo[k] for k in claves if k in ids_tramo]
+        tramo_id = tramos_ids[0] if tramos_ids else None
         if not tramo_id:
             sin_tramo += 1
             continue
@@ -153,6 +170,7 @@ def _normalizar(frente_id: str, texto: str, ids_tramo: dict) -> tuple[list[dict]
             obstaculos.extend(opciones_obstaculo(h, v))
         filas.append({
             "tramo": tramo_id,
+            "tramos": tramos_ids,
             "mes": fecha.strftime("%Y-%m") if fecha else None,
             "rol": _rol(fila[i_rol]) if i_rol is not None else None,
             "sev": sum(severidades) / len(severidades) if severidades else None,

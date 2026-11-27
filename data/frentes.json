@@ -4,31 +4,255 @@
     "nombre": "Calle 92 y 94 (ciclorruta)",
     "localidad": "Chapinero",
     "activo": true,
-    "hoja": {"id": "1Dq4a6y8peZZQ9xokBqC44DdjMX6XKX_XGFn3hszusDY", "gid": "995559647", "muestra": "c9294.csv"},
-    "contrato": {"radicado": null, "contratista": null, "entidad": "IDU", "objeto": "Ciclorruta Calle 92 y Calle 94", "valor": null, "plazo": null}
+    "hoja": {
+      "id": "1Dq4a6y8peZZQ9xokBqC44DdjMX6XKX_XGFn3hszusDY",
+      "gid": "995559647",
+      "muestra": "c9294.csv"
+    },
+    "contrato": {
+      "entidad": "IDU",
+      "metas": [
+        {
+          "nombre": "Espacio Público",
+          "cantidad": "12567.33 m2"
+        }
+      ],
+      "interventoria": {
+        "radicado": "IDU-2403-2024",
+        "tipo": "Consultoría (Interventoría)",
+        "contratista": "CONSORCIO PIVICSA 2025",
+        "valor": 7678047626,
+        "inicio": "2025-01-27",
+        "fin": "2027-12-26",
+        "empleos": 20
+      },
+      "proyecto": "Terminación Aceras y ciclorrutas Calle 92 y Calle 94 de Cr. 7 a Autop. Norte - Construcción",
+      "objeto": "Terminación de la construcción de aceras y ciclorrutas Calle 92 y Calle 94 desde Carrera 7 hasta la Autopista Norte",
+      "radicado": "IDU-2400-2024",
+      "tipo": "Contrato de Obra",
+      "contratista": "CONSORCIO VIAL LA ROCA CARACOLI 2022",
+      "valor": 37626472134,
+      "inicio": "2025-01-27",
+      "fin": "2027-12-26",
+      "empleos": 47
+    },
+    "formUrl": "https://docs.google.com/forms/d/17lWs5o-a-g0hGqgFMDh0gwo_Fle6AiDUWR_mdnnc8yQ/viewform"
   },
   {
     "id": "av68g2",
     "nombre": "Troncal Av. 68 Grupo 2",
     "localidad": "Kennedy",
     "activo": true,
-    "hoja": {"id": "1EIqjinyqjrtVg1zQfNS4cEOGVkKsMKS2HBY1wCdqFf8", "gid": "1792698632", "muestra": "av68g2.csv"},
-    "contrato": {"radicado": null, "contratista": null, "entidad": "IDU", "objeto": "Troncal Av. 68, Calle 18 Sur a Av. de las Américas", "valor": null, "plazo": null}
+    "hoja": {
+      "id": "1EIqjinyqjrtVg1zQfNS4cEOGVkKsMKS2HBY1wCdqFf8",
+      "gid": "1792698632",
+      "muestra": "av68g2.csv"
+    },
+    "contrato": {
+      "entidad": "IDU",
+      "metas": [
+        {
+          "nombre": "Construir Km de troncal",
+          "cantidad": "1.78 Km"
+        },
+        {
+          "nombre": "Construir Km-Carril de Malla Vial Arterial",
+          "cantidad": "14.3 Km_Carril"
+        },
+        {
+          "nombre": "Espacio Público",
+          "cantidad": "43083.23 m2"
+        },
+        {
+          "nombre": "Construir Km de Ciclorruta",
+          "cantidad": "1.23 Km"
+        },
+        {
+          "nombre": "Construir Puentes peatonales",
+          "cantidad": "4.0 Unidades"
+        },
+        {
+          "nombre": "Implementar cicloparqueaderos",
+          "cantidad": "0.0 Unidades"
+        },
+        {
+          "nombre": "Construir Estaciones bidireccionales",
+          "cantidad": "3.0 Unidades"
+        },
+        {
+          "nombre": "Construir Puentes vehiculares",
+          "cantidad": "1.0 Unidades"
+        },
+        {
+          "nombre": "Construir cicloestaciones",
+          "cantidad": "3.0 Unidades"
+        },
+        {
+          "nombre": "Construir Km-Carril de carril de Transmilenio",
+          "cantidad": "7.14 Km_Carril"
+        },
+        {
+          "nombre": "Construir m2 de zona verde",
+          "cantidad": "21066.37 m2"
+        },
+        {
+          "nombre": "Construir Taquillas",
+          "cantidad": "11.0 Unidades"
+        },
+        {
+          "nombre": "Intersección semaforizada",
+          "cantidad": "2.0 Unidades"
+        }
+      ],
+      "interventoria": {
+        "radicado": "IDU-600-2020",
+        "tipo": "Consultoría (Interventoría)",
+        "contratista": "CONSORCIO SUPERVISOR AV 68",
+        "valor": 34332435327,
+        "inicio": "2020-06-26",
+        "fin": "2031-10-25",
+        "empleos": 43
+      },
+      "proyecto": "Troncal Avenida 68 Grupo 2 - Cll. 18S a Av. de las Américas - Construcción",
+      "objeto": "CONSTRUCCIÓN PARA LA ADECUACIÓN AL SISTEMA TRANSMILENIO DE LA AVENIDA CONGRESO EUCARÍSTICO (CARRERA 68) DESDE LA CALLE 18 SUR HASTA LA AVENIDA AMÉRICAS Y OBRAS COMPLEMENTARIAS EN BOGOTA, D.C.",
+      "radicado": "IDU-346-2020",
+      "tipo": "Contrato de Obra",
+      "contratista": "CONSORCIO EUCARÍSTICO CARRERA 68",
+      "valor": 309797542889,
+      "inicio": "2020-06-26",
+      "fin": "2031-10-25",
+      "empleos": 548
+    },
+    "formUrl": "https://docs.google.com/forms/d/1M1_wRig5wG3yV0QAqhTaXs_4IgBSuR0SsXa9xQR0bDk/viewform"
   },
   {
     "id": "av68g8",
     "nombre": "Troncal Av. 68 Grupo 8",
     "localidad": "Suba",
     "activo": true,
-    "hoja": {"id": "1bdPy4n0FTz9-5xafkVNG92fxpC6oCWYfxFjQSO8pRDw", "gid": "178919456", "muestra": "av68g8.csv"},
-    "contrato": {"radicado": null, "contratista": null, "entidad": "IDU", "objeto": "Troncal Av. 68, Kr 48 a Kr 64 (Av. Suba / Calle 100)", "valor": null, "plazo": null}
+    "hoja": {
+      "id": "1bdPy4n0FTz9-5xafkVNG92fxpC6oCWYfxFjQSO8pRDw",
+      "gid": "178919456",
+      "muestra": "av68g8.csv"
+    },
+    "contrato": {
+      "entidad": "IDU",
+      "metas": [
+        {
+          "nombre": "Construir Km de troncal",
+          "cantidad": "1.06 Km"
+        },
+        {
+          "nombre": "Construir Km-Carril de Malla Vial Arterial",
+          "cantidad": "10.24 Km_Carril"
+        },
+        {
+          "nombre": "Espacio Público",
+          "cantidad": "25481.59 m2"
+        },
+        {
+          "nombre": "Construir Km de Ciclorruta",
+          "cantidad": "1.15 Km"
+        },
+        {
+          "nombre": "Construir Puentes vehiculares",
+          "cantidad": "1.0 Unidades"
+        },
+        {
+          "nombre": "Implementar cicloparqueaderos",
+          "cantidad": "0.0 Unidades"
+        },
+        {
+          "nombre": "Construir Deprimido",
+          "cantidad": "1.0 Unidades"
+        },
+        {
+          "nombre": "Construir m2 de zona verde",
+          "cantidad": "4585.41 m2"
+        },
+        {
+          "nombre": "Construir Estaciones bidireccionales",
+          "cantidad": "3.0 Unidades"
+        },
+        {
+          "nombre": "Construir Km-Carril de carril de Transmilenio",
+          "cantidad": "7.78 Km_Carril"
+        },
+        {
+          "nombre": "Construir Taquillas",
+          "cantidad": "9.0 Unidades"
+        },
+        {
+          "nombre": "Construir cicloestaciones",
+          "cantidad": "1.0 Unidades"
+        },
+        {
+          "nombre": "Intersección semaforizada",
+          "cantidad": "3.0 Unidades"
+        }
+      ],
+      "interventoria": {
+        "radicado": "IDU-606-2020",
+        "tipo": "Consultoría (Interventoría)",
+        "contratista": "CONSORCIO TRONCAL 68",
+        "valor": 34630366494,
+        "inicio": "2020-12-06",
+        "fin": "2032-11-09",
+        "empleos": 41
+      },
+      "proyecto": "Troncal Avenida 68 Grupo 8 - Cr. 65 a Cr. 48 - Construcción",
+      "objeto": "CONSTRUCCIÓN PARA LA ADECUACIÓN AL SISTEMA TRANSMILENIO DE LA AVENIDA CONGRESO EUCARÍSTICO (CARRERA 68) DESDE LA CARRERA 65 HASTA LA CARRERA 48 Y OBRAS COMPLEMENTARIAS EN BOGOTA, D.C.",
+      "radicado": "IDU-352-2020",
+      "tipo": "Contrato de Obra",
+      "contratista": "CONSTRUCTORA CONCONCRETO S.A.",
+      "valor": 257117818593,
+      "inicio": "2020-12-06",
+      "fin": "2032-11-09",
+      "empleos": 342
+    },
+    "formUrl": "https://docs.google.com/forms/d/1h6JqaqyKMcYreZj3agqBWxYaVt2sy-MfGL5oS13b3pE/viewform"
   },
   {
     "id": "zind",
-    "nombre": "Zonas industriales Montevideo y Puente Aranda",
+    "nombre": "Montevideo y Puente Aranda",
     "localidad": "Puente Aranda",
-    "activo": false,
-    "hoja": null,
-    "contrato": {"radicado": null, "contratista": null, "entidad": "IDU", "objeto": "Vías y espacio público, zonas industriales de Montevideo y Puente Aranda (Grupo 2)", "valor": null, "plazo": null}
+    "activo": true,
+    "hoja": {
+      "id": "11GhKrFZiD8HpnOp_fE9QTO39bNsnDrcHt2kAH92sDxk",
+      "gid": "2085019535",
+      "muestra": "zind.csv"
+    },
+    "contrato": {
+      "entidad": "IDU",
+      "metas": [
+        {
+          "nombre": "Espacio Público",
+          "cantidad": "29518.0 m2"
+        },
+        {
+          "nombre": "Construir Km-Carril de Malla Vial Local",
+          "cantidad": "5.54 Km"
+        }
+      ],
+      "interventoria": {
+        "radicado": "IDU-1770-2021",
+        "tipo": "Consultoría (Interventoría)",
+        "contratista": "CONSORCIO MONTEVIDEO 045",
+        "valor": 11027447885,
+        "inicio": "2021-02-12",
+        "fin": "2027-11-29",
+        "empleos": 34
+      },
+      "proyecto": "Vías y espacio público zonas industriales de Montevideo y Puente Aranda Grupo 2 - Construcción",
+      "objeto": "Reconstrucción de vías y su espacio público asociado para las zonas industriales de Montevideo y Puente Aranda Grupo 2",
+      "radicado": "IDU-1752-2021",
+      "tipo": "Contrato de Obra",
+      "contratista": "CONSORCIO VICON 024",
+      "valor": 75426575199,
+      "inicio": "2021-02-12",
+      "fin": "2027-11-29",
+      "empleos": 170
+    },
+    "formUrl": "https://docs.google.com/forms/d/1OFGVBHOq-HXBXDU1D5Ng2GY2qET0Ime9oNmWrQSiGfc/viewform"
   }
 ]

@@ -330,16 +330,63 @@
         ...(s.efPct !== null ? [{ label:'Solución efectiva', pct:s.efPct, color:'var(--good)' }] : [])
       ])}</div>` : ''}`;
   }
+  const cop = v => typeof v === 'number' ? '$ ' + v.toLocaleString('es-CO') : v;
+  const fechaLarga = iso => { if(!iso) return null; const [y,m,d] = String(iso).split('-'); return `${+d} ${MES_ABR[+m-1]} ${y}`; };
   function contratoBlock(c){
-    const campo = v => v ? esc(v) : '<span style="color:var(--d-muted)">Por definir</span>';
+    const campo = v => (v || v === 0) ? esc(v) : '<span style="color:var(--d-muted)">Por definir</span>';
+    const i = c.interventoria || {};
+    const metas = (c.metas || []).map(m => `<div class="meta-row"><span>${esc(m.nombre)}</span><b>${esc(m.cantidad)}</b></div>`).join('');
     return `<div class="block"><h3>Información del contrato</h3>
+      ${c.proyecto ? `<p class="proy-nombre">${esc(c.proyecto)}</p>` : ''}
       <dl class="contrato-grid">
-        <dt>Radicado</dt><dd>${campo(c.radicado)}</dd><dt>Entidad</dt><dd>${campo(c.entidad)}</dd>
-        <dt>Contratista</dt><dd>${campo(c.contratista)}</dd><dt>Objeto</dt><dd>${campo(c.objeto)}</dd>
-        <dt>Valor</dt><dd>${campo(c.valor)}</dd><dt>Plazo</dt><dd>${campo(c.plazo)}</dd>
-      </dl></div>`;
+        <dt>Contrato</dt><dd>${campo(c.radicado)}</dd>
+        <dt>Contratista</dt><dd>${campo(c.contratista)}</dd>
+        <dt>Valor</dt><dd>${campo(cop(c.valor))}</dd>
+        <dt>Empleos</dt><dd>${campo(c.empleos)}</dd>
+        <dt>Interventoría</dt><dd>${i.radicado ? esc(i.radicado) + ' · ' + esc(i.contratista) : campo(null)}</dd>
+        <dt>Entidad</dt><dd>${campo(c.entidad)}</dd>
+        <dt>Alcance</dt><dd>${campo(c.objeto)}</dd>
+      </dl>
+      ${metas ? `<h3 style="margin-top:14px;">Metas físicas</h3>${metas}` : ''}
+      <p class="fuente-nota">Fuente: IDU – VALO (información pública)</p></div>`;
   }
-  const cronogramaBlock = `<div class="block"><h3>Cronograma de la obra</h3><div class="fechas"><span>Inicio: <b>pendiente de acta</b></span><span>Fin estimado: <b>pendiente de validar con IDU/Contraloría</b></span></div></div>`;
+  function cronogramaBlock(c){
+    if(!c.inicio || !c.fin) return `<div class="block"><h3>Cronograma de la obra</h3><div class="fechas"><span>Inicio: <b>pendiente</b></span><span>Fin: <b>pendiente</b></span></div></div>`;
+    const t0 = Date.parse(c.inicio), t1 = Date.parse(c.fin);
+    const pct = Math.max(0, Math.min(100, Math.round((Date.now() - t0) / (t1 - t0) * 100)));
+    return `<div class="block"><h3>Cronograma de la obra</h3>
+      <div class="fechas"><span>Inicio: <b>${fechaLarga(c.inicio)}</b></span><span>Finalización: <b>${fechaLarga(c.fin)}</b></span></div>
+      <div class="plazo-bar"><div style="width:${pct}%"></div></div>
+      <div class="plazo-txt">${pct}% del plazo contractual transcurrido</div></div>`;
+  }
+  function formBtn(f){
+    return f && f.formUrl ? `<a class="btn-form" href="${esc(f.formUrl)}" target="_blank" rel="noopener">Responder la encuesta de este segmento <span>↗</span></a>` : '';
+  }
+
+  // Galería horizontal (como Google Fotos): se desplaza de lado; clic abre la foto grande.
+  function galeria(fotos, vacio){
+    if(!fotos.length) return `<div class="block"><h3>Fotos</h3><div class="foto-vacio">${esc(vacio)}</div></div>`;
+    return `<div class="block"><h3>Fotos <small>(${fotos.length})</small></h3>
+      <div class="galeria"><button class="gal-nav izq" aria-label="Anterior">‹</button>
+        <div class="gal-strip">${fotos.map((u, i) => `<img src="${esc(u)}" loading="lazy" data-i="${i}" alt="Foto ${i+1}">`).join('')}</div>
+        <button class="gal-nav der" aria-label="Siguiente">›</button></div></div>`;
+  }
+  function wireGaleria(el, fotos){
+    const strip = el.querySelector('.gal-strip'); if(!strip) return;
+    el.querySelector('.gal-nav.izq').addEventListener('click', () => strip.scrollBy({ left:-strip.clientWidth * 0.8, behavior:'smooth' }));
+    el.querySelector('.gal-nav.der').addEventListener('click', () => strip.scrollBy({ left: strip.clientWidth * 0.8, behavior:'smooth' }));
+    strip.querySelectorAll('img').forEach(im => im.addEventListener('click', () => abrirVisor(fotos, +im.dataset.i)));
+  }
+  function abrirVisor(fotos, i){
+    const v = document.createElement('div'); v.className = 'visor';
+    const pintar = () => { v.innerHTML = `<button class="v-x" aria-label="Cerrar">×</button><button class="v-n izq">‹</button><img src="${esc(fotos[i])}" alt=""><button class="v-n der">›</button><div class="v-c">${i+1} / ${fotos.length}</div>`;
+      v.querySelector('.v-x').onclick = cerrar; v.querySelector('.izq').onclick = e => { e.stopPropagation(); i = (i - 1 + fotos.length) % fotos.length; pintar(); };
+      v.querySelector('.der').onclick = e => { e.stopPropagation(); i = (i + 1) % fotos.length; pintar(); }; };
+    const tecla = e => { if(e.key === 'Escape') cerrar(); if(e.key === 'ArrowLeft') v.querySelector('.izq').click(); if(e.key === 'ArrowRight') v.querySelector('.der').click(); };
+    function cerrar(){ document.removeEventListener('keydown', tecla); v.remove(); }
+    v.addEventListener('click', e => { if(e.target === v) cerrar(); });
+    document.addEventListener('keydown', tecla); pintar(); document.body.appendChild(v);
+  }
 
   function renderSegmento(){
     const el = document.getElementById('drawer');
@@ -350,6 +397,7 @@
     if(state.selectedRole !== 'todos' && !roles.includes(state.selectedRole)) state.selectedRole = 'todos';
     const s = segStats(f, state.selectedRole);
     const cuerpo = !f.activo ? `<div class="insuf">Este segmento está en espera: todavía no tiene formulario de percepción.</div>` : statsBody(s, roles, 'segmento');
+    const fotosSeg = [...(f.fotos || []), ...ts.flatMap(t => t.fotos || [])];
     const lista = ts.map(t => {
       const st = statsOf(t, state.selectedRole);
       const col = f.activo ? indiceColor(st) : INACTIVO;
@@ -363,16 +411,19 @@
         <div class="sub">${esc(f.localidad)} · ${esc(rolLabel(state.selectedRole))} · ${periodoTexto()}</div>
       </div></div>
       <div class="d-body">
+        ${formBtn(f)}
         ${cuerpo}
         <div class="block"><h3>Tramos del segmento</h3>${lista}
           <p style="font-size:0.74rem; color:var(--d-muted); margin-top:8px;">Haz clic en un tramo para ver su detalle.</p></div>
-        ${contratoBlock(ts[0].contrato || {})}
-        ${cronogramaBlock}
+        ${galeria(fotosSeg, 'Aún no hay fotos de este segmento.')}
+        ${contratoBlock(f.contrato || {})}
+        ${cronogramaBlock(f.contrato || {})}
       </div>
       <div class="d-foot">${esc(f.id)} · actualizado ${hora(DATA.actualizado)}</div>`;
     document.getElementById('backOverview').addEventListener('click', volverResumen);
     el.querySelectorAll('.role-tab').forEach(b => b.addEventListener('click', () => { state.selectedRole = b.dataset.role; renderSegmento(); }));
     el.querySelectorAll('.rank-row[data-tramo]').forEach(r => r.addEventListener('click', () => selectTramo(r.dataset.tramo)));
+    wireGaleria(el, fotosSeg);
   }
   function volverResumen(){
     state.selectedTramo = null; state.selectedSegmento = null; updateRailIndicators(); drawMap(); renderOverview();
@@ -395,13 +446,16 @@
         <div class="sub">${esc(t.localidad)} · ${esc(rolLabel(state.selectedRole))} · ${periodoTexto()}</div>
       </div></div>
       <div class="d-body">
+        ${formBtn(segById(t.frente))}
         ${cuerpo}
+        ${galeria(t.fotos || [], 'Aún no hay fotos de este tramo.')}
         ${contratoBlock(t.contrato || {})}
-        ${cronogramaBlock}
+        ${cronogramaBlock(t.contrato || {})}
       </div>
       <div class="d-foot">${esc(t.id)} · actualizado ${hora(DATA.actualizado)}</div>`;
     document.getElementById('backOverview').addEventListener('click', () => selectSegmento(t.frente, false));
     el.querySelectorAll('.role-tab').forEach(b => b.addEventListener('click', () => { state.selectedRole = b.dataset.role; renderDrawer(); }));
+    wireGaleria(el, t.fotos || []);
   }
 
   // ---------- selección: al hacer clic se vuelve a leer la información actual ----------

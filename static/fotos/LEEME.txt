@@ -1,0 +1,5 @@
+Fotos de la galería. Crea una carpeta por tramo o segmento con su id y pon ahí las imágenes (jpg/png/webp):
+  static/fotos/zind-m-t3/1.jpg      -> tramo Montevideo T3
+  static/fotos/zind/obra.jpg        -> segmento Montevideo y Puente Aranda (se ve en el segmento)
+Ids de tramo: c9294-c92-t1, c9294-c94-t2, av68g2-t3, av68g8-t1, zind-m-t3, zind-pa-t7 ...
+Se ordenan por nombre de archivo. Reduce cada foto a ~1600 px de ancho antes de subirla.

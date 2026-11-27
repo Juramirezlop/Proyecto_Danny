@@ -41,3 +41,13 @@ Las preguntas de selección múltiple de obstáculos se cuentan como frecuencia 
 
 ## Pendiente de datos reales
 Localidades, radicado, contratista, valor, plazo y cronograma en `data/frentes.json` son placeholders.
+
+## Cuarto segmento: Montevideo y Puente Aranda
+Hoja: `CSV_URL_ZIND` (Publicar en la web → CSV). Una respuesta puede marcar varios tramos de Puente Aranda; cuenta una vez en el
+segmento y en cada tramo marcado. Los polígonos "Polígono 6/7" del mapa no tienen nombre ni formulario: salen sin datos.
+
+## Contratos (IDU - VALO) y formularios
+`data/frentes.json` guarda contrato, interventoría, metas, fechas y el enlace (`formUrl`) al formulario de cada segmento.
+
+## Fotos
+Ver `static/fotos/LEEME.txt`.
