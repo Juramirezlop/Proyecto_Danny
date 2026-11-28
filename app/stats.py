@@ -48,3 +48,14 @@ def por_rol(filas: list[dict], meses: list[str], min_n: int) -> dict:
     for rol in sorted({f["rol"] for f in filas if f["rol"]}):
         res[rol] = indicadores([f for f in filas if f["rol"] == rol], meses, min_n)
     return res
+
+
+def obstaculos_todos(filas: list[dict], meses: list[str]) -> list[dict]:
+    """Todos los problemas mencionados (no solo el top 3), con menciones y % de encuestados que respondieron esa pregunta."""
+    sel = [f for f in filas if not meses or f["mes"] in meses]
+    conteo, encuestados = Counter(), 0
+    for f in sel:
+        if f["obst"]:
+            encuestados += 1
+            conteo.update(set(f["obst"]))
+    return [{"text": t, "n": c, "pct": round(c / encuestados * 100)} for t, c in conteo.most_common()]

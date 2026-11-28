@@ -36,7 +36,46 @@
       "fin": "2027-12-26",
       "empleos": 47
     },
-    "formUrl": "https://docs.google.com/forms/d/17lWs5o-a-g0hGqgFMDh0gwo_Fle6AiDUWR_mdnnc8yQ/viewform"
+    "formUrl": "https://docs.google.com/forms/d/e/1FAIpQLSeZdPNmAPhaK40k1NwgwteHdcaDdTYP0SIR1_0ap6SUW9x90g/viewform",
+    "fotosDir": "CALLE 92 Y 94",
+    "prefill": {
+      "c9294-c92-t1": {
+        "entry.1006519317": "Tramo 2: Calle 92",
+        "entry.1791879760": "Tramo 1 (KR 7 -KR 11)"
+      },
+      "c9294-c92-t2": {
+        "entry.1006519317": "Tramo 2: Calle 92",
+        "entry.1791879760": "Tramo 2 (KR 11-KR 13)"
+      },
+      "c9294-c92-t3": {
+        "entry.1006519317": "Tramo 2: Calle 92",
+        "entry.1791879760": "Tramo 3 (KR 13-KR 15)"
+      },
+      "c9294-c92-t4": {
+        "entry.1006519317": "Tramo 2: Calle 92",
+        "entry.1791879760": "Tramo 4 (KR 15 -KR 19)"
+      },
+      "c9294-c92-t5": {
+        "entry.1006519317": "Tramo 2: Calle 92",
+        "entry.1791879760": "Tramo 5 (KR 19B-DIG 92)"
+      },
+      "c9294-c94-t5": {
+        "entry.1006519317": "Tramo 1: Calle 94",
+        "entry.2024938436": "Tramo 1 (KR 9- KR 11)"
+      },
+      "c9294-c94-t2": {
+        "entry.1006519317": "Tramo 1: Calle 94",
+        "entry.2024938436": "Tramo 2 (KR 11-KR 14)"
+      },
+      "c9294-c94-t3": {
+        "entry.1006519317": "Tramo 1: Calle 94",
+        "entry.2024938436": "Tramo 3 ( KR 14 -KR 16)"
+      },
+      "c9294-c94-t4": {
+        "entry.1006519317": "Tramo 1: Calle 94",
+        "entry.2024938436": "Tramo 4 (TV 23-Auto norte)"
+      }
+    }
   },
   {
     "id": "av68g2",
@@ -123,7 +162,28 @@
       "fin": "2031-10-25",
       "empleos": 548
     },
-    "formUrl": "https://docs.google.com/forms/d/1M1_wRig5wG3yV0QAqhTaXs_4IgBSuR0SsXa9xQR0bDk/viewform"
+    "formUrl": "https://docs.google.com/forms/d/e/1FAIpQLScVRZTXNnn3kB8YGobVG1uyVCmDJ3l1gUKWJWbXhQd7L2WDGQ/viewform",
+    "fotosDir": "AV 68 (GRUPO 2)",
+    "prefill": {
+      "av68g2-t1": {
+        "entry.191284160": "TRAMO 1 (CL 18 S- CL 12 S)"
+      },
+      "av68g2-t2": {
+        "entry.191284160": "TRAMO 2 (CL 12 S-CL 8 S)"
+      },
+      "av68g2-t3": {
+        "entry.191284160": "TRAMO 3 (CL 8 S-CL 1)"
+      },
+      "av68g2-t4": {
+        "entry.191284160": "TRAMO 4 (CL 1 -CL 3 )"
+      },
+      "av68g2-t5": {
+        "entry.191284160": "TRAMO 5 (CL 3 -CL 4D)"
+      },
+      "av68g2-t6": {
+        "entry.191284160": "TRAMO 6 (CL 4D-AV AMERICAS )"
+      }
+    }
   },
   {
     "id": "av68g8",
@@ -210,7 +270,19 @@
       "fin": "2032-11-09",
       "empleos": 342
     },
-    "formUrl": "https://docs.google.com/forms/d/1h6JqaqyKMcYreZj3agqBWxYaVt2sy-MfGL5oS13b3pE/viewform"
+    "formUrl": "https://docs.google.com/forms/d/e/1FAIpQLSeDsrpZ4V62AmEvXg5avIs3k8GrBpeswxbJsroarRv2vhwKDg/viewform",
+    "fotosDir": "AV 68 (GRUPO 8)",
+    "prefill": {
+      "av68g8-t1": {
+        "entry.1480745548": "Tramo 1 (Kr 48 - Kr 53)"
+      },
+      "av68g8-t2": {
+        "entry.1480745548": "Tramo 2 (Carrera 53 - Av Suba)"
+      },
+      "av68g8-t3": {
+        "entry.1480745548": "Tramo 3 (Av Suba - Kr 64)"
+      }
+    }
   },
   {
     "id": "zind",
@@ -253,6 +325,73 @@
       "fin": "2027-11-29",
       "empleos": 170
     },
-    "formUrl": "https://docs.google.com/forms/d/1OFGVBHOq-HXBXDU1D5Ng2GY2qET0Ime9oNmWrQSiGfc/viewform"
+    "formUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfMlPmk6wxqygKfRpMkFgyraGX-tQI305VbUa-_Z5vI0GQZgA/viewform",
+    "fotosDir": "ZONA INDUSTRIAL",
+    "prefill": {
+      "zind-m-t1": {
+        "entry.1006519317": "Montevideo",
+        "entry.2024938436": "TRAMO 1 (CL 21)"
+      },
+      "zind-m-t2": {
+        "entry.1006519317": "Montevideo",
+        "entry.2024938436": "TRAMO 2 (KR 68C)"
+      },
+      "zind-m-t3": {
+        "entry.1006519317": "Montevideo",
+        "entry.2024938436": "TRAMO 3 CL 20 (KR 68C- KR 68D )"
+      },
+      "zind-m-t4": {
+        "entry.1006519317": "Montevideo",
+        "entry.2024938436": "TRAMO 4 CL 20"
+      },
+      "zind-m-t5": {
+        "entry.1006519317": "Montevideo",
+        "entry.2024938436": "TRAMO 5 (KR 68B )"
+      },
+      "zind-m-t6": {
+        "entry.1006519317": "Montevideo",
+        "entry.2024938436": "TRAMO 6 CL 20 (KR 68A -KR 68B)"
+      },
+      "zind-pa-t1": {
+        "entry.1006519317": "Puente Aranda",
+        "entry.1791879760": "TRAMO 1 KR 66 ( CL 17A-CL 18)"
+      },
+      "zind-pa-t2": {
+        "entry.1006519317": "Puente Aranda",
+        "entry.1791879760": "TRAMO 2 (CL 17A)"
+      },
+      "zind-pa-t3": {
+        "entry.1006519317": "Puente Aranda",
+        "entry.1791879760": "TRAMO 3 KR 66 (CL 18A - CL 18B)"
+      },
+      "zind-pa-t4": {
+        "entry.1006519317": "Puente Aranda",
+        "entry.1791879760": "TRAMO 4  CL 18A"
+      },
+      "zind-pa-t5": {
+        "entry.1006519317": "Puente Aranda",
+        "entry.1791879760": "TRAMO 5 CL18B"
+      },
+      "zind-pa-t6": {
+        "entry.1006519317": "Puente Aranda",
+        "entry.1791879760": "TRAMO 6 CALLE 65A"
+      },
+      "zind-pa-t7": {
+        "entry.1006519317": "Puente Aranda",
+        "entry.1791879760": "TRAMO 7  CL 18A (KR 62- KR 65A)"
+      },
+      "zind-pa-t8": {
+        "entry.1006519317": "Puente Aranda",
+        "entry.1791879760": "TRAMO 8 KR 63 ( CL 18  - CL 19)"
+      },
+      "zind-pa-t9": {
+        "entry.1006519317": "Puente Aranda",
+        "entry.1791879760": "TRAMO 9 KR 63 (CL 17 -CL18 )"
+      },
+      "zind-pa-t10": {
+        "entry.1006519317": "Puente Aranda",
+        "entry.1791879760": "TRAMO 10  CL 17B"
+      }
+    }
   }
 ]

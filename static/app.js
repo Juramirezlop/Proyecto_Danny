@@ -359,8 +359,27 @@
       <div class="plazo-bar"><div style="width:${pct}%"></div></div>
       <div class="plazo-txt">${pct}% del plazo contractual transcurrido</div></div>`;
   }
-  function formBtn(f){
-    return f && f.formUrl ? `<a class="btn-form" href="${esc(f.formUrl)}" target="_blank" rel="noopener">Responder la encuesta de este segmento <span>↗</span></a>` : '';
+  // Encuesta: del tramo (con el tramo ya marcado en el formulario) o, si no se puede, del proyecto.
+  function formUrlTramo(f, t){
+    const pre = f && f.prefill && f.prefill[t.id];
+    if(!f || !f.formUrl || !pre) return null;
+    const q = new URLSearchParams({ usp:'pp_url', ...pre });
+    return f.formUrl + (f.formUrl.includes('?') ? '&' : '?') + q.toString();
+  }
+  function formBtn(f, t){
+    if(!f || !f.formUrl) return '';
+    const url = t && formUrlTramo(f, t);
+    const abre = u => `href="${esc(u)}" target="_blank" rel="noopener"`;
+    if(t) return `<div class="vota">
+      ${url ? `<a class="btn-form" ${abre(url)}>Votar por este tramo <span>↗</span></a>` : ''}
+      <a class="btn-form ${url ? 'sec' : ''}" ${abre(f.formUrl)}>Votar por el proyecto completo <span>↗</span></a></div>`;
+    return `<div class="vota"><a class="btn-form" ${abre(f.formUrl)}>Votar por este proyecto <span>↗</span></a></div>`;
+  }
+  function descargaBtn(fid, tid){
+    const q = new URLSearchParams({ frente: fid });
+    if(tid) q.set('tramo', tid);
+    if(state.months.length) q.set('meses', state.months.join(','));
+    return `<a class="btn-xls" href="/api/export?${q}" download>⬇ Descargar Excel ${tid ? 'del tramo' : 'del proyecto'}</a>`;
   }
 
   // Galería horizontal (como Google Fotos): se desplaza de lado; clic abre la foto grande.
@@ -368,7 +387,7 @@
     if(!fotos.length) return `<div class="block"><h3>Fotos</h3><div class="foto-vacio">${esc(vacio)}</div></div>`;
     return `<div class="block"><h3>Fotos <small>(${fotos.length})</small></h3>
       <div class="galeria"><button class="gal-nav izq" aria-label="Anterior">‹</button>
-        <div class="gal-strip">${fotos.map((u, i) => `<img src="${esc(u)}" loading="lazy" data-i="${i}" alt="Foto ${i+1}">`).join('')}</div>
+        <div class="gal-strip">${fotos.map((u, i) => `<img src="${esc(u.thumb)}" loading="lazy" decoding="async" data-i="${i}" alt="Foto ${i+1}">`).join('')}</div>
         <button class="gal-nav der" aria-label="Siguiente">›</button></div></div>`;
   }
   function wireGaleria(el, fotos){
@@ -379,7 +398,7 @@
   }
   function abrirVisor(fotos, i){
     const v = document.createElement('div'); v.className = 'visor';
-    const pintar = () => { v.innerHTML = `<button class="v-x" aria-label="Cerrar">×</button><button class="v-n izq">‹</button><img src="${esc(fotos[i])}" alt=""><button class="v-n der">›</button><div class="v-c">${i+1} / ${fotos.length}</div>`;
+    const pintar = () => { v.innerHTML = `<button class="v-x" aria-label="Cerrar">×</button><button class="v-n izq">‹</button><img src="${esc(fotos[i].full)}" alt=""><button class="v-n der">›</button><div class="v-c">${i+1} / ${fotos.length}</div>`;
       v.querySelector('.v-x').onclick = cerrar; v.querySelector('.izq').onclick = e => { e.stopPropagation(); i = (i - 1 + fotos.length) % fotos.length; pintar(); };
       v.querySelector('.der').onclick = e => { e.stopPropagation(); i = (i + 1) % fotos.length; pintar(); }; };
     const tecla = e => { if(e.key === 'Escape') cerrar(); if(e.key === 'ArrowLeft') v.querySelector('.izq').click(); if(e.key === 'ArrowRight') v.querySelector('.der').click(); };
@@ -397,7 +416,7 @@
     if(state.selectedRole !== 'todos' && !roles.includes(state.selectedRole)) state.selectedRole = 'todos';
     const s = segStats(f, state.selectedRole);
     const cuerpo = !f.activo ? `<div class="insuf">Este segmento está en espera: todavía no tiene formulario de percepción.</div>` : statsBody(s, roles, 'segmento');
-    const fotosSeg = [...(f.fotos || []), ...ts.flatMap(t => t.fotos || [])];
+    const fotosSeg = f.fotos || [];
     const lista = ts.map(t => {
       const st = statsOf(t, state.selectedRole);
       const col = f.activo ? indiceColor(st) : INACTIVO;
@@ -412,10 +431,11 @@
       </div></div>
       <div class="d-body">
         ${formBtn(f)}
+        ${descargaBtn(f.id)}
         ${cuerpo}
         <div class="block"><h3>Tramos del segmento</h3>${lista}
           <p style="font-size:0.74rem; color:var(--d-muted); margin-top:8px;">Haz clic en un tramo para ver su detalle.</p></div>
-        ${galeria(fotosSeg, 'Aún no hay fotos de este segmento.')}
+        ${galeria(fotosSeg, 'Aún no hay fotos de este proyecto.')}
         ${contratoBlock(f.contrato || {})}
         ${cronogramaBlock(f.contrato || {})}
       </div>
@@ -446,16 +466,17 @@
         <div class="sub">${esc(t.localidad)} · ${esc(rolLabel(state.selectedRole))} · ${periodoTexto()}</div>
       </div></div>
       <div class="d-body">
-        ${formBtn(segById(t.frente))}
+        ${formBtn(segById(t.frente), t)}
+        ${descargaBtn(t.frente, t.id)}
         ${cuerpo}
-        ${galeria(t.fotos || [], 'Aún no hay fotos de este tramo.')}
+        ${galeria(segById(t.frente).fotos || [], 'Aún no hay fotos de este proyecto.')}
         ${contratoBlock(t.contrato || {})}
         ${cronogramaBlock(t.contrato || {})}
       </div>
       <div class="d-foot">${esc(t.id)} · actualizado ${hora(DATA.actualizado)}</div>`;
     document.getElementById('backOverview').addEventListener('click', () => selectSegmento(t.frente, false));
     el.querySelectorAll('.role-tab').forEach(b => b.addEventListener('click', () => { state.selectedRole = b.dataset.role; renderDrawer(); }));
-    wireGaleria(el, t.fotos || []);
+    wireGaleria(el, segById(t.frente).fotos || []);
   }
 
   // ---------- selección: al hacer clic se vuelve a leer la información actual ----------

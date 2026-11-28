@@ -144,8 +144,6 @@ def _normalizar(frente_id: str, texto: str, ids_tramo: dict) -> tuple[list[dict]
                 n = _numero(op)
                 if n:
                     claves.append((sector, n))
-                elif "68a" in norm(op):
-                    claves.append((sector, None))
         elif frente_id == "c9294":
             calle = "94" if "calle 94" in norm(fila[i_tramo]) else "92"
             sub = fila[i_c94] if calle == "94" else fila[i_c92]
@@ -154,6 +152,8 @@ def _normalizar(frente_id: str, texto: str, ids_tramo: dict) -> tuple[list[dict]
             numero = _numero(fila[i_tramo]) if i_tramo is not None else None
         if frente_id != "zind":
             claves = [(calle, numero)]
+        if frente_id == "c9294" and calle == "94" and numero == 1:
+            claves = [("94", 5)]  # en el formulario KR 9-KR 11 es "Tramo 1"; en el mapa es el T5
         tramos_ids = [ids_tramo[k] for k in claves if k in ids_tramo]
         tramo_id = tramos_ids[0] if tramos_ids else None
         if not tramo_id:
@@ -172,6 +172,7 @@ def _normalizar(frente_id: str, texto: str, ids_tramo: dict) -> tuple[list[dict]
             "tramo": tramo_id,
             "tramos": tramos_ids,
             "mes": fecha.strftime("%Y-%m") if fecha else None,
+            "fecha": fecha.strftime("%Y-%m-%d") if fecha else None,
             "rol": _rol(fila[i_rol]) if i_rol is not None else None,
             "sev": sum(severidades) / len(severidades) if severidades else None,
             "obst": obstaculos,
