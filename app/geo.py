@@ -75,7 +75,7 @@ def parse_kml(texto: str) -> list[dict]:
                 corto = f"Av 68 {'G2' if frente == 'av68g2' else 'G8'} · T{numero}"
             elif frente == "zind":
                 n = norm_n(nombre)
-                sector = "m" if "montevideo" in n else "pa" if "puente aranda" in n else None
+                sector = "m" if "montevideo" in n else "pa"  # lo que no dice Montevideo es Puente Aranda (p. ej. "TRAMO 9 KR 63")
                 calle = sector
                 if sector == "m" and not numero and "68a" in n:
                     numero = 6  # el formulario lo llama "TRAMO 6 CL 20 (KR 68A -KR 68B)"

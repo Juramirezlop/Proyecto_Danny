@@ -44,7 +44,10 @@ async def proteger(request: Request, call_next):
                 ok = False
         if not ok:
             return Response(status_code=401, headers={"WWW-Authenticate": 'Basic realm="Pulso Vial"'})
-    return await call_next(request)
+    resp = await call_next(request)
+    if not request.url.path.startswith(("/img/", "/api/")):
+        resp.headers["Cache-Control"] = "no-cache"  # el navegador revalida siempre: los cambios se ven al recargar
+    return resp
 
 
 def _ids_por_frente() -> dict:

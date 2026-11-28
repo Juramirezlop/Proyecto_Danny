@@ -432,10 +432,10 @@
       <div class="d-body">
         ${formBtn(f)}
         ${descargaBtn(f.id)}
+        ${galeria(fotosSeg, 'Aún no hay fotos de este proyecto.')}
         ${cuerpo}
         <div class="block"><h3>Tramos del segmento</h3>${lista}
           <p style="font-size:0.74rem; color:var(--d-muted); margin-top:8px;">Haz clic en un tramo para ver su detalle.</p></div>
-        ${galeria(fotosSeg, 'Aún no hay fotos de este proyecto.')}
         ${contratoBlock(f.contrato || {})}
         ${cronogramaBlock(f.contrato || {})}
       </div>
@@ -468,8 +468,8 @@
       <div class="d-body">
         ${formBtn(segById(t.frente), t)}
         ${descargaBtn(t.frente, t.id)}
-        ${cuerpo}
         ${galeria(segById(t.frente).fotos || [], 'Aún no hay fotos de este proyecto.')}
+        ${cuerpo}
         ${contratoBlock(t.contrato || {})}
         ${cronogramaBlock(t.contrato || {})}
       </div>
